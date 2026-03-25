@@ -3,8 +3,9 @@ import { serveStatic } from "hono/bun";
 import Database from "better-sqlite3";
 import { randomUUID } from "crypto";
 
-// SQLite setup
-const db = new Database("agentswarp.db");
+// SQLite setup — path from DATABASE_URL env var, fallback for local dev
+const dbPath = process.env.DATABASE_URL ?? "agentswarp.db";
+const db = new Database(dbPath);
 db.pragma("journal_mode = WAL");
 db.exec(`CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, goal TEXT, status TEXT, result TEXT, created_at TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS memory (id TEXT PRIMARY KEY, key TEXT, value TEXT, created_at TEXT);
