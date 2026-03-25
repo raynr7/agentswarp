@@ -1,1 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+.svelte-kit/
+build/
+
+# Environment — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# Logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Vercel
 .vercel
